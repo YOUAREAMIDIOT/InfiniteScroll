@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RGB Infinito</title>
+<title>RGB Infinito Suave</title>
 
 <style>
     *{
@@ -14,12 +14,13 @@
 
     html, body{
         overflow-x:hidden;
-        background:black;
+        scroll-behavior:auto;
         font-family:Arial, sans-serif;
     }
 
     body{
-        min-height:100vh;
+        height:200000px;
+        background:red;
     }
 
     .texto{
@@ -29,22 +30,18 @@
         transform:translate(-50%, -50%);
         color:white;
         text-align:center;
-        text-shadow:0 0 10px black;
-        z-index:999;
+        text-shadow:0 0 15px black;
+        z-index:1000;
         pointer-events:none;
     }
 
     h1{
-        font-size:55px;
+        font-size:60px;
     }
 
     p{
+        font-size:22px;
         margin-top:10px;
-        font-size:20px;
-    }
-
-    .espaco{
-        height:10000px;
     }
 </style>
 </head>
@@ -52,47 +49,49 @@
 
 <div class="texto">
     <h1>RGB INFINITO</h1>
-    <p>Role infinitamente ↓</p>
+    <p>Scroll infinito</p>
 </div>
-
-<div class="espaco"></div>
 
 <script>
 
-let scrollVirtual = 0;
+let virtualScroll = 0;
 
-function atualizarCor(){
+// Começa no meio da página
+window.scrollTo(0, 100000);
+
+function loop(){
+
+    // Soma o scroll real
+    virtualScroll += window.scrollY * 0.002;
 
     // RGB infinito
-    let r = (scrollVirtual / 3) % 256;
-    let g = (scrollVirtual / 5) % 256;
-    let b = (scrollVirtual / 7) % 256;
+    const r = Math.floor(
+        128 + 127 * Math.sin(virtualScroll * 0.011)
+    );
+
+    const g = Math.floor(
+        128 + 127 * Math.sin(virtualScroll * 0.013)
+    );
+
+    const b = Math.floor(
+        128 + 127 * Math.sin(virtualScroll * 0.017)
+    );
 
     document.body.style.background =
         `rgb(${r}, ${g}, ${b})`;
 
-    // Quando chega perto do fim,
-    // volta pro meio sem o usuário perceber
-    let limite = document.body.scrollHeight - window.innerHeight;
+    // Recentraliza sem o usuário perceber
+    const centro = 100000;
 
-    if(window.scrollY > limite - 2000){
+    if(window.scrollY < 50000 || window.scrollY > 150000){
 
-        scrollVirtual += window.scrollY;
-
-        window.scrollTo({
-            top: 1000,
-            behavior: "instant"
-        });
+        window.scrollTo(0, centro);
     }
 
-    scrollVirtual += 5;
+    requestAnimationFrame(loop);
 }
 
-window.addEventListener("scroll", atualizarCor);
-
-// Inicial
-window.scrollTo(0, 1000);
-atualizarCor();
+loop();
 
 </script>
 
